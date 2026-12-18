@@ -14,7 +14,7 @@ def send_ntl_cis1_urlpost(bname , bisbn):
     # WAU：著者/團體作者
     # adjacent1詞間相鄰
     if bisbn!="" :
-        url_param = "?func=find-d&find_code=WTL&request=&adjacent1=Y&find_code=WTL&request=&adjacent2=Y&find_code=WTL&request=&adjacent3=Y&find_code=WRD&request=&adjacent4=Y&find_code=ISBN&request="+bisbn+"&adjacent5=Y&local_base=NTL02&x=51&y=6&filter_code_1=WLN&filter_request_1=&filter_code_2=WYR&filter_request_2=&filter_code_3=WYR&filter_request_3=&filter_code_4=WFM&filter_request_4=&filter_code_5=WSL&filter_request_5="
+        url_param = "?func=find-d&find_code=ISBN&request="+bisbn+"&adjacent1=Y&find_code=WTL&request=&adjacent2=Y&find_code=WTL&request=&adjacent3=Y&find_code=WRD&request=&adjacent4=Y&find_code=WAU&request=&adjacent5=Y&local_base=NTLSV&x=51&y=9&filter_code_1=WLN&filter_request_1=&filter_code_2=WYR&filter_request_2=&filter_code_3=WYR&filter_request_3=&filter_code_4=WFM&filter_request_4=&filter_code_5=WSL&filter_request_5="
     else :
         url_param = "?func=find-d&find_code=WTL&request="+bname+"&adjacent1=Y&find_code=WTL&request=&adjacent2=Y&find_code=WTL&request=&adjacent3=Y&find_code=WRD&request=&adjacent4=Y&find_code=WAU&request=&adjacent5=Y&local_base=NTL02&x=40&y=7&filter_code_1=WLN&filter_request_1=&filter_code_2=WYR&filter_request_2=&filter_code_3=WYR&filter_request_3=&filter_code_4=WFM&filter_request_4=&filter_code_5=WSL&filter_request_5="
     print("[ntl]", url_param)
@@ -102,16 +102,29 @@ def get_html_ntlcis_url(bname , bisbn):
         return site_url + "?func=find-d&find_code=WTL&request=&adjacent1=Y&find_code=WTL&request=&adjacent2=Y&find_code=WTL&request=&adjacent3=Y&find_code=WRD&request=&adjacent4=Y&find_code=ISBN&request="+bisbn+"&adjacent5=Y&local_base=NTL02&x=51&y=6&filter_code_1=WLN&filter_request_1=&filter_code_2=WYR&filter_request_2=&filter_code_3=WYR&filter_request_3=&filter_code_4=WFM&filter_request_4=&filter_code_5=WSL&filter_request_5="
     else :
         return site_url + "?func=find-d&find_code=WTL&request="+bname+"&adjacent1=Y&find_code=WTL&request=&adjacent2=Y&find_code=WTL&request=&adjacent3=Y&find_code=WRD&request=&adjacent4=Y&find_code=WAU&request=&adjacent5=Y&local_base=NTL02&x=40&y=7&filter_code_1=WLN&filter_request_1=&filter_code_2=WYR&filter_request_2=&filter_code_3=WYR&filter_request_3=&filter_code_4=WFM&filter_request_4=&filter_code_5=WSL&filter_request_5="
+
+def get_html_ntlcis2_url(bname , bisbn):
+    site2_url = "https://cis2.ntl.edu.tw/search/"
+    if bisbn!="" :
+        return site2_url + "?query_field=issn_isbn&query_op=and&match_type=phrase&query_term="+bisbn
+    else :
+        return site2_url + "?query_field=title&query_op=and&match_type=phrase&query_term="+bname
  
 def to_html(html_output_file, dict_list):  
     folder_path = "./"  
     
     table_rows = ""
     table_rows_cnt = len(dict_list)
+    site_ver = "2"
     for d in dict_list: 
         bname = d["bname"]
         bisbn = d["bisbn"]
-        build_url = get_html_ntlcis_url(bname, bisbn)
+        build_url = ""
+        if(site_ver=="1"):
+            build_url = get_html_ntlcis_url(bname, bisbn)
+        if(site_ver=="2"):
+            build_url = get_html_ntlcis2_url(bname, bisbn)
+
         # 建立 table row
         table_rows += f"""
             <tr class="data-row" data-libparamurl="{build_url}">
@@ -121,31 +134,57 @@ def to_html(html_output_file, dict_list):
             </tr>
         """
     # 建立完整 HTML
-    html_content = f"""
-    <!DOCTYPE html>
-    <html lang="zh-TW">
-    <head>
-        <meta charset="UTF-8">
-        <title>NTL :{table_rows_cnt}</title>
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-        <script src="helper.js"></script>	
-    </head>
-    <body>
-        <input type="button" id="gen_identifier" value="gen-identifier">
-        <span id="identifier_url">https://cis.ntl.edu.tw/F</span>
-        <hr/>
-        <input type="button" id="click" value="click">
-        <table border="1">
-            <tr>
-                <th>bname</th>
-                <th>bisbn</th>
-                <th>url</th>
-            </tr>
-            {table_rows}
-        </table>
-    </body>
-    </html>
-    """
+    html_content = ""
+    
+    if(site_ver=="1"):
+        html_content = f"""
+        <!DOCTYPE html>
+        <html lang="zh-TW">
+        <head>
+            <meta charset="UTF-8">
+            <title>NTL :{table_rows_cnt}</title>
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+            <script src="helper.js"></script>	
+        </head>
+        <body>
+            <input type="button" id="gen_identifier" value="gen-identifier">
+            <span id="identifier_url">https://cis.ntl.edu.tw/F</span>
+            <hr/>
+            <input type="button" id="click" value="click">
+            <table border="1">
+                <tr>
+                    <th>bname</th>
+                    <th>bisbn</th>
+                    <th>url</th>
+                </tr>
+                {table_rows}
+            </table>
+        </body>
+        </html>
+        """
+    if(site_ver=="2"):
+        html_content = f"""
+        <!DOCTYPE html>
+        <html lang="zh-TW">
+        <head>
+            <meta charset="UTF-8">
+            <title>NTL :{table_rows_cnt}</title>
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+            <script src="helper.js"></script>	
+        </head>
+        <body>
+            <input type="button" id="click" value="click">
+            <table border="1">
+                <tr>
+                    <th>bname</th>
+                    <th>bisbn</th>
+                    <th>url</th>
+                </tr>
+                {table_rows}
+            </table>
+        </body>
+        </html>
+        """
     # 寫入 HTML 檔案
     with open(html_output_file, "w", encoding="utf-8") as f:
         f.write(html_content)
