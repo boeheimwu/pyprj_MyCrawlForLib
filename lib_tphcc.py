@@ -88,7 +88,7 @@ def to_html(html_output_file, dict_list):
         <script src="https://boeheimwu.github.io/helper.js"></script>	
     </head>
     <body>
-        <input type="button" id="click" value="click">
+        <input type="button" id="click" value="click"> 共{table_rows_cnt}筆
         <table border="1">
             <tr>
                 <th>bname</th>

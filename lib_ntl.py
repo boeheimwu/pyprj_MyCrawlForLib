@@ -150,7 +150,7 @@ def to_html(html_output_file, dict_list):
             <input type="button" id="gen_identifier" value="gen-identifier">
             <span id="identifier_url">https://cis.ntl.edu.tw/F</span>
             <hr/>
-            <input type="button" id="click" value="click">
+            <input type="button" id="click" value="click"> 共{table_rows_cnt}筆
             <table border="1">
                 <tr>
                     <th>bname</th>
@@ -173,7 +173,7 @@ def to_html(html_output_file, dict_list):
             <script src="https://boeheimwu.github.io/helper.js"></script>	
         </head>
         <body>
-            <input type="button" id="click" value="click">
+            <input type="button" id="click" value="click"> 共{table_rows_cnt}筆
             <table border="1">
                 <tr>
                     <th>bname</th>
