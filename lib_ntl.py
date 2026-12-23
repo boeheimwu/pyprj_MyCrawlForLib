@@ -144,7 +144,7 @@ def to_html(html_output_file, dict_list):
             <meta charset="UTF-8">
             <title>NTL :{table_rows_cnt}</title>
             <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-            <script src="helper.js"></script>	
+            <script src="https://boeheimwu.github.io/helper.js"></script>	
         </head>
         <body>
             <input type="button" id="gen_identifier" value="gen-identifier">
@@ -170,7 +170,7 @@ def to_html(html_output_file, dict_list):
             <meta charset="UTF-8">
             <title>NTL :{table_rows_cnt}</title>
             <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-            <script src="helper.js"></script>	
+            <script src="https://boeheimwu.github.io/helper.js"></script>	
         </head>
         <body>
             <input type="button" id="click" value="click">
